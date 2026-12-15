@@ -76,7 +76,7 @@ export default function App() {
             {"Petrecerea: ora 19:00"}
           </p>
           {"\n    "}
-          <p className="welcome script">{"Vă așteptăm cu drag!"}</p>
+          <p className="welcome script">{"Va asteptam cu drag!"}</p>
           {"\n  "}
         </header>
         {"\n\n  "}

@@ -272,7 +272,7 @@ export default function Rsvp() {
       <section aria-labelledby="t-rsvp" id="rsvp-section">
         {"\n    "}
         <h2 id="t-rsvp" className="section-title script">
-          {"Confirmă prezența"}
+          {"Confirma prezenta"}
         </h2>
         {"\n    "}
         <p className="intro-text">
@@ -663,7 +663,7 @@ export default function Rsvp() {
         <div className="thanks veil" id="thanks" hidden={view !== "thanks"}>
           {"\n      "}
           <h3 className="section-title script" style={{ margin: "0" }}>
-            {"Mulțumim!"}
+            {"Multumim!"}
           </h3>
           {"\n      "}
           <p id="thanks-text">{thanksText}</p>
@@ -686,7 +686,7 @@ export default function Rsvp() {
         >
           {"\n      "}
           <h3 className="section-title script" style={{ margin: "0" }}>
-            {"Mulțumim!"}
+            {"Multumim!"}
           </h3>
           {"\n      "}
           <p>{"Mai e un pas: trimite-ne mesajul de mai jos."}</p>
