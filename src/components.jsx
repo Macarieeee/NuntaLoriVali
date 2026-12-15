@@ -175,8 +175,8 @@ export function Intro() {
             V
           </span>
         </p>
-        <p className="line1 script">Nunta noastră</p>
-        <p className="line2 caps">Avem plăcerea să vă invităm</p>
+        <p className="line1 script">O zi despre noi, alături de voi.</p>
+        <p className="line2 caps">Vă invităm să fiți parte din acest moment.</p>
         <div className="scroll-cue" aria-hidden="true">
           <svg
             viewBox="0 0 24 48"
