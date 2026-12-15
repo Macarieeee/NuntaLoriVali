@@ -1,0 +1,5 @@
+project_id = "nunta-loredana-valentin"
+
+[functions.rsvp]
+# Invitații nu au cont. Ramura de retrimitere verifică explicit JWT + rolul de admin.
+verify_jwt = false

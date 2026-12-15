@@ -1,0 +1,40 @@
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { CALENDAR_ICS } from "../src/calendar.js";
+
+const root = resolve(import.meta.dirname, "..");
+const assets = await readdir(resolve(root, "dist/assets"));
+const js = assets.filter((name) => name.endsWith(".js"));
+const css = assets.filter((name) => name.endsWith(".css"));
+if (js.length !== 1 || css.length !== 1)
+  throw new Error("Exportul necesită un singur bundle JS și CSS.");
+let script = await readFile(resolve(root, "dist/assets", js[0]), "utf8");
+const styles = await readFile(resolve(root, "dist/assets", css[0]), "utf8");
+for (const name of ["tl.webp", "tr.webp", "bl.webp", "br.webp", "loredana-portrait.png", "valentin-portrait.png"]) {
+  const image = await readFile(resolve(root, "public/img", name));
+  const mime = name.endsWith(".png") ? "image/png" : "image/webp";
+  script = script.replaceAll(
+    (process.env.VITE_BASE_PATH || "/") + "img/" + name,
+    "data:" + mime + ";base64," + image.toString("base64"),
+  );
+  script = script.replaceAll(
+    "img/" + name,
+    "data:" + mime + ";base64," + image.toString("base64"),
+  );
+}
+// Inline script content must never terminate its own HTML element.
+script = script.replace(/<\/script/gi, "<\\/script");
+await mkdir(resolve(root, "release"), { recursive: true });
+await writeFile(
+  resolve(root, "release/invitatie.html"),
+  `<!doctype html>
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Loredana &amp; Valentin</title><link rel="icon" href="data:,"><style>${styles}</style></head><body><div id="root"></div><script type="module">${script}</script></body></html>`,
+  "utf8",
+);
+await writeFile(
+  resolve(root, "release/nunta-loredana-valentin.ics"),
+  CALENDAR_ICS,
+);
+console.log(
+  "Export: release/invitatie.html și calendar .ics; dashboard local la #/admin",
+);

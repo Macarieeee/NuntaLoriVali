@@ -1,0 +1,246 @@
+.admin-shell {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #f7f5f0;
+  color: #302b24;
+  padding: 40px max(24px, calc((100vw - 1440px) / 2));
+  font:
+    15px/1.5 Lato,
+    system-ui,
+    sans-serif;
+  text-align: left;
+}
+.admin-shell * {
+  box-sizing: border-box;
+}
+.admin-shell h1 {
+  font:
+    normal 38px/1.2 Georgia,
+    serif;
+  margin: 8px 0;
+}
+.admin-shell p {
+  color: #70685b;
+  margin: 12px 0;
+}
+.admin-shell button,
+.admin-shell input,
+.admin-shell select {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.admin-shell button {
+  cursor: pointer;
+  border: 1px solid #d5ccbd;
+  border-radius: 8px;
+  background: white;
+  padding: 10px 16px;
+  color: inherit;
+  min-height: 44px;
+}
+.admin-shell button.admin-primary {
+  background: #665b3c;
+  color: white;
+  border-color: #665b3c;
+}
+.admin-shell button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.admin-shell input,
+.admin-shell select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cfc7ba;
+  background: white;
+  border-radius: 7px;
+  color: inherit;
+  min-height: 44px;
+}
+.admin-shell label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.admin-shell :is(button, input, select, summary, a, [tabindex]):focus-visible {
+  outline: 3px solid #997a3e;
+  outline-offset: 3px;
+}
+.admin-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #786849;
+}
+.admin-top,
+.admin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-actions {
+  justify-content: flex-start;
+}
+.admin-card {
+  background: white;
+  border: 1px solid #e3ddd2;
+  border-radius: 12px;
+  padding: 24px;
+}
+.admin-login {
+  max-width: 440px;
+  margin: 10vh auto;
+}
+.admin-login form {
+  padding: 8px 0;
+  gap: 18px;
+}
+.admin-login a {
+  color: #665b3c;
+}
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+.admin-stats .admin-card {
+  padding: 18px;
+}
+.admin-stats strong {
+  display: block;
+  font:
+    normal 30px Georgia,
+    serif;
+}
+.admin-stats span {
+  font-size: 12px;
+  color: #70685b;
+}
+.admin-filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.admin-search {
+  grid-column: span 2;
+}
+.admin-results {
+  margin-top: 24px;
+  overflow: hidden;
+  padding: 0;
+}
+.admin-result-head {
+  padding: 20px 24px;
+}
+.admin-scroll {
+  overflow: auto;
+}
+.admin-shell table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1050px;
+  text-align: left;
+}
+.admin-shell th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #756b5a;
+  background: #faf9f6;
+}
+.admin-shell td,
+.admin-shell th {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee8dd;
+  vertical-align: top;
+}
+.admin-shell td {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  max-width: 300px;
+}
+.admin-shell small {
+  display: block;
+  color: #766c5b;
+}
+.admin-badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 3px 10px;
+  background: #edf2e8;
+  color: #45613b;
+  white-space: nowrap;
+}
+.admin-badge.admin-no {
+  background: #f6eae6;
+  color: #994b3c;
+}
+.admin-shell summary {
+  cursor: pointer;
+  color: #79623c;
+}
+.admin-shell dl {
+  min-width: 240px;
+  max-width: 360px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.admin-shell dt {
+  font-weight: bold;
+  margin-top: 8px;
+}
+.admin-shell dd {
+  margin: 0;
+  color: #70685b;
+}
+.admin-pager {
+  padding: 18px 24px;
+}
+.admin-shell .admin-notice {
+  white-space: pre-wrap;
+  color: #8e422d;
+}
+.admin-empty {
+  text-align: center;
+  padding: 40px;
+}
+@media (max-width: 1000px) {
+  .admin-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .admin-filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 550px) {
+  .admin-shell {
+    padding: 24px 16px;
+  }
+  .admin-shell h1 {
+    font-size: 30px;
+  }
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-filters {
+    grid-template-columns: 1fr;
+  }
+  .admin-search {
+    grid-column: auto;
+  }
+  .admin-card {
+    padding: 18px;
+  }
+  .admin-results {
+    padding: 0;
+  }
+  .admin-login {
+    margin: 6vh auto;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+output/
+.migration/
+.playwright-cli/
+release/
+.publication/
+
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.env.*
+!supabase/.env.example
+supabase/.temp/
