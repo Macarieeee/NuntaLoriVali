@@ -275,9 +275,9 @@ export default function Rsvp() {
           {"Confirma prezenta"}
         </h2>
         {"\n    "}
-        <p className="intro-text">
+        <p className="intro-text script rsvp-deadline">
           {
-            "Ne ajută mult să știm din timp cine vine, câte meniuri pregătim și cine are nevoie de cazare."
+            "Va rugam sa ne confirmati prezenta pana la data de 20.05.2027."
           }
         </p>
         {"\n\n    "}
