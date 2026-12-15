@@ -275,8 +275,9 @@ export function Contacts() {
         {list.map((c) => {
           const intl = c.phone.replace(/\D/g, "").replace(/^0/, "40");
           return (
-            <div className="contact veil" key={c.phone}>
+            <div className={`contact veil${c.centered ? " contact-centered" : ""}`} key={c.phone}>
               <span className="who">{c.name}</span>
+              {c.role && <span className="contact-role">{c.role}</span>}
               <span className="num">{c.phone}</span>
               <div className="actions">
                 <a className="btn" href={"tel:+" + intl}>

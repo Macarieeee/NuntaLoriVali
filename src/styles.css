@@ -233,7 +233,13 @@ textarea { min-height: 84px; resize: vertical; }
 .fallback pre { margin: 0; text-align: left; white-space: pre-wrap; word-break: break-word; font: 400 .92rem/1.5 var(--font-body); color: var(--text); background: var(--white); border: 1px solid var(--line); padding: 14px; width: 100%; box-sizing: border-box; }
 
 /* Contact */
-.contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.contact-centered { grid-column: 1 / -1; width: calc((100% - 14px) / 2); box-sizing: border-box; justify-self: center; }
+.contact-role { font-size: .85rem; color: var(--ink-soft); margin-bottom: 4px; }
+@media (max-width: 459px) {
+  .contacts { grid-template-columns: minmax(0, 1fr); }
+  .contact-centered { width: 100%; }
+}
 .contact { padding: 32px 14px 22px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
 .contact .who { font-family: var(--font-script); font-size: 2.6rem; line-height: 1.5; padding-top: .2em; }
 .contact .num { font-size: 1.15rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--text); user-select: all; }

@@ -1,6 +1,9 @@
 export const CONTACTS = [
-  { name: "Loredana", phone: "0764 054 528" },
   { name: "Valentin", phone: "0733 314 306" },
+  { name: "Loredana", phone: "0764 054 528" },
+  { name: "Veronica", phone: "0728 947 172" },
+  { name: "Codruta", phone: "0722 548 276" },
+  { name: "Diana", phone: "+40 747 154 274", role: "Wedding planner-ul nostru", centered: true },
 ];
 export const MAX_KIDS = 6;
 export const PHOTOS = {
