@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Loredana si Valentin//Invitatie nunta//RO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:loredana-valentin-20270620@invitatie
+DTSTAMP:20261215T000000Z
+DTSTART:20270620T140000Z
+DTEND:20270621T030000Z
+SUMMARY:Nunta Loredana & Valentin
+LOCATION:Domeniile Săftica\, Calea București nr. 51\, Săftica
+DESCRIPTION:Ceremonia religioasă la 17:00\, petrecerea la 19:00.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P7D
+DESCRIPTION:Nunta Loredana & Valentin peste o săptămână
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT3H
+DESCRIPTION:Nunta Loredana & Valentin peste 3 ore
+END:VALARM
+END:VEVENT
+END:VCALENDAR

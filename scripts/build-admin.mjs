@@ -1,4 +1,6 @@
-﻿import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { CALENDAR_ICS } from "../src/calendar.js";
+await writeFile("dist/nunta-loredana-valentin.ics", CALENDAR_ICS);
 const html = await readFile("dist/index.html", "utf8");
 await mkdir("dist/admin", { recursive: true });
 await writeFile("dist/admin/index.html", html);

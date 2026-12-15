@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { CALENDAR_ICS } from "../src/calendar.js";
+import { CALENDAR_ICS, CALENDAR_DOWNLOAD } from "../src/calendar.js";
 
 const root = resolve(import.meta.dirname, "..");
 const assets = await readdir(resolve(root, "dist/assets"));
@@ -9,6 +9,7 @@ const css = assets.filter((name) => name.endsWith(".css"));
 if (js.length !== 1 || css.length !== 1)
   throw new Error("Exportul necesită un singur bundle JS și CSS.");
 let script = await readFile(resolve(root, "dist/assets", js[0]), "utf8");
+script = script.replaceAll((process.env.VITE_BASE_PATH || "/") + "nunta-loredana-valentin.ics", CALENDAR_DOWNLOAD);
 let styles = await readFile(resolve(root, "dist/assets", css[0]), "utf8");
 const fontRoot = resolve(root, "public/fonts/eyesome");
 let fontStyles = await readFile(resolve(fontRoot, "MyWebfontsKit.css"), "utf8");

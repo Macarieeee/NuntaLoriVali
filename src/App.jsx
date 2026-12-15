@@ -1,5 +1,4 @@
 import { PHOTOS } from "./config";
-import { CALENDAR_DOWNLOAD } from "./calendar";
 import { Intro, Countdown, Contacts } from "./components";
 import Rsvp from "./Rsvp";
 export default function App() {
@@ -287,10 +286,7 @@ export default function App() {
             <a
               className="btn"
               id="cal-ics"
-              href={CALENDAR_DOWNLOAD}
-              download="nunta-loredana-valentin.ics"
-              target="_blank"
-              rel="noopener"
+              href={`${import.meta.env.BASE_URL}nunta-loredana-valentin.ics`}
             >
               {"\n        "}
               <svg
