@@ -265,5 +265,6 @@ footer { font-size: 2.6rem; }
 }
 .mono .amp { margin-left: .38em; margin-right: .38em; }
 .names { font-family: var(--font-script); }
-.names { font-size: max(3.6rem, 14cqw); line-height: 1.2; }
+.names { width: 100%; font-size: 12.5cqw; line-height: 1.2; }
+.names > span { white-space: nowrap; }
 .names .amp { font-size: .55em; margin: .12em 0; }
