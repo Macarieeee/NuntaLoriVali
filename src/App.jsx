@@ -150,13 +150,13 @@ export default function App() {
               {"\n        "}
               <p className="place">{"Biserica „Sfinții Mihail și Gavril”"}</p>
               {"\n        "}
-              <p className="addr">{"Petrești"}</p>
+              <p className="addr">{"Petrești, Ilfov"}</p>
               {"\n        "}
               <div className="actions go-btns">
                 {"\n          "}
                 <a
                   className="btn mini"
-                  href="https://waze.com/ul?q=Biserica%20Sfin%C8%9Bii%20Mihail%20%C8%99i%20Gavril%20Petre%C8%99ti&navigate=yes"
+                  href="https://waze.com/ul?q=Biserica%20Sfin%C8%9Bii%20Mihail%20%C8%99i%20Gavril%20Petre%C8%99ti%2C%20Ilfov&navigate=yes"
                   target="_blank"
                   rel="noopener"
                 >
