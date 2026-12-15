@@ -190,9 +190,9 @@ body { color: var(--ink); font-family: var(--font-body); font-size: 16px; line-h
   text-decoration: none; cursor: pointer; transition: background .2s, color .2s;
 }
 .btn svg { width: 17px; height: 17px; flex: none; }
-.btn:hover { background: var(--ink); color: var(--white); }
+.btn:hover { background: #e8d8c3; color: #704b26; border-color: #b69268; box-shadow: 0 3px 12px rgba(112, 75, 38, .1); }
 .btn.solid { background: var(--ink); color: var(--white); }
-.btn.solid:hover { background: var(--ink-deep); }
+.btn.solid:hover { background: #e8d8c3; color: #704b26; border-color: #b69268; }
 .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .seg input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Formular */
