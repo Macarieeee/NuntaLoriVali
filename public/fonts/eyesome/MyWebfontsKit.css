@@ -1,0 +1,36 @@
+/**
+ * @license
+ * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
+ * 
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are 
+ * explicitly restricted from using the Licensed Webfonts(s).
+ * 
+ * You may obtain a valid license at the URLs below.
+ * 
+ * Webfont: Eyesome Script by VP Creative Shop
+ * URL: https://www.myfonts.com/collections/vp-creative-shop-foundry
+
+ * Webfont: Eyesome Italic by VP Creative Shop
+ * URL: https://www.myfonts.com/collections/vp-creative-shop-foundry
+
+ * Webfont: Eyesome Regular by VP Creative Shop
+ * URL: https://www.myfonts.com/collections/vp-creative-shop-foundry
+ 
+ * © 2026 MyFonts Inc. */
+
+
+  
+@font-face {
+  font-family: "EyesomeScript";
+  src: url('webFonts/EyesomeScript/font.woff2') format('woff2'), url('webFonts/EyesomeScript/font.woff') format('woff');
+}
+@font-face {
+  font-family: "EyesomeItalic";
+  src: url('webFonts/EyesomeItalic/font.woff2') format('woff2'), url('webFonts/EyesomeItalic/font.woff') format('woff');
+}
+@font-face {
+  font-family: "EyesomeRegular";
+  src: url('webFonts/EyesomeRegular/font.woff2') format('woff2'), url('webFonts/EyesomeRegular/font.woff') format('woff');
+}
+

@@ -9,7 +9,15 @@ const css = assets.filter((name) => name.endsWith(".css"));
 if (js.length !== 1 || css.length !== 1)
   throw new Error("Exportul necesită un singur bundle JS și CSS.");
 let script = await readFile(resolve(root, "dist/assets", js[0]), "utf8");
-const styles = await readFile(resolve(root, "dist/assets", css[0]), "utf8");
+let styles = await readFile(resolve(root, "dist/assets", css[0]), "utf8");
+const fontRoot = resolve(root, "public/fonts/eyesome");
+let fontStyles = await readFile(resolve(fontRoot, "MyWebfontsKit.css"), "utf8");
+for (const match of [...fontStyles.matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g)]) {
+  const bytes = await readFile(resolve(fontRoot, match[1]));
+  const type = match[1].endsWith(".woff2") ? "woff2" : "woff";
+  fontStyles = fontStyles.replaceAll(match[0], `url(data:font/${type};base64,${bytes.toString("base64")})`);
+}
+styles += "\n" + fontStyles;
 for (const name of ["tl.webp", "tr.webp", "bl.webp", "br.webp", "loredana-portrait.png", "valentin-portrait.png"]) {
   const image = await readFile(resolve(root, "public/img", name));
   const mime = name.endsWith(".png") ? "image/png" : "image/webp";
