@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -33,5 +34,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Wait for uploaded artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          const url = `${process.env.GITHUB_API_URL}/repos/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}/artifacts`;
+          for (let attempt = 0; attempt < 12; attempt++) {
+            const response = await fetch(url, {headers: {Authorization: `Bearer ${process.env.GH_TOKEN}`}});
+            if (!response.ok) throw new Error(`Artifact API: ${response.status}`);
+            const result = await response.json();
+            if (result.artifacts.some(a => a.name === 'github-pages' && !a.expired)) break;
+            if (attempt === 11) throw new Error('Uploaded Pages artifact is not visible yet');
+            await new Promise(resolve => setTimeout(resolve, 5000));
+          }
+          JS
       - uses: actions/deploy-pages@v4
         id: deployment
