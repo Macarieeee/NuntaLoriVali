@@ -280,6 +280,9 @@ export default function Rsvp() {
             "Va rugam sa ne confirmati prezenta pana la data de 20.05.2027."
           }
         </p>
+        <p className="intro-text">
+          Ne ajută mult să știm din timp cine vine, câte meniuri pregătim și cine are nevoie de cazare.
+        </p>
         {"\n\n    "}
         <form
           id="rsvp"
