@@ -1,0 +1,39 @@
+name: Supabase availability
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: supabase-health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check database availability
+        run: node scripts/check-supabase.mjs
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      # Persist one successful check per month. This also keeps repository
+      # activity within GitHub's 60-day scheduled-workflow inactivity limit.
+      - name: Record monthly availability check
+        shell: bash
+        run: |
+          mkdir -p .github/health
+          printf 'Supabase database check passed: %s\n' "$(date -u +%Y-%m)" > .github/health/supabase.txt
+          git add .github/health/supabase.txt
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Record monthly Supabase availability check'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
