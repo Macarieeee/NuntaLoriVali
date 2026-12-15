@@ -1,5 +1,6 @@
 import { validateRsvp } from "../_shared/validation.js";
-import { COLUMNS, escapeHtml } from "../_shared/data.js";
+import { COLUMNS } from "../_shared/data.js";
+import { renderRsvpEmail } from "../_shared/email.js";
 import { createExcel } from "../_shared/excel.js";
 const uuid = (value) =>
   typeof value === "string" &&
@@ -56,23 +57,7 @@ export function emailEnvelope(answer, env) {
       " — " +
       answer.vine,
     text: text + (link ? "\n\nDashboard: " + link : ""),
-    html:
-      '<div style="font:16px/1.5 Arial,sans-serif;color:#443822"><h1>Loredana &amp; Valentin</h1><h2>Răspuns la invitație</h2><table>' +
-      values
-        .map(
-          ([key, label]) =>
-            '<tr><th style="text-align:left;padding:8px">' +
-            escapeHtml(label) +
-            '</th><td style="padding:8px;white-space:pre-wrap">' +
-            escapeHtml(answer[key]) +
-            "</td></tr>",
-        )
-        .join("") +
-      "</table>" +
-      (link
-        ? '<p><a href="' + escapeHtml(link) + '">Deschide dashboardul</a></p>'
-        : "") +
-      "</div>",
+    html: renderRsvpEmail(answer, link),
     attachments: [
       {
         filename: "Confirmare.xlsx",
