@@ -86,16 +86,17 @@ body { color: var(--ink); font-family: var(--font-body); font-size: 16px; line-h
 .mono .amp { font-size: .55em; margin: 0 .1em; vertical-align: .12em; animation-delay: .75s; }
 .mono-v { animation-delay: 1.05s; }
 @keyframes inkReveal {
-  from { opacity: 0; filter: blur(7px); transform: translateY(18px) rotate(3deg); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0) rotate(0); }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+.intro:not(.font-ready) .mono-letter, .intro:not(.font-ready) .line1 { animation-play-state: paused; }
 .line1 { position: relative; z-index: 1; margin: -.4rem 0 0; font-size: clamp(2rem, 8.4vw, 3rem); line-height: 1.1; color: var(--ink);
   animation: textUnveil 1.8s cubic-bezier(.16,1,.3,1) 1.4s both; }
 .line2 { position: relative; z-index: 1; margin: 6px 0 0; font-size: clamp(.7rem, 2.9vw, .92rem); font-weight: 700; letter-spacing: .24em; color: var(--ink-soft);
   animation: textUnveil 1.8s cubic-bezier(.16,1,.3,1) 1.9s both; }
 @keyframes textUnveil {
-  from { opacity: 0; filter: blur(4px); transform: translateY(10px); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .scroll-cue {
   position: relative; z-index: 1; flex: none; width: 32px; height: 56px;
@@ -281,3 +282,16 @@ footer { font-size: 2.6rem; }
 .names { width: 100%; font-size: 13.2cqw; line-height: 1.2; }
 .names > span { white-space: nowrap; }
 .names .amp { font-size: .55em; margin: .12em 0; }
+
+/* Allow room for the script capitals outside their advance width. */
+.line1 { box-sizing: border-box; width: 100%; max-width: 760px; padding: .3em .65em; line-height: 1.5; }
+@media (max-width: 767px) {
+  .couple-section { min-height: 0; padding-block: 36px; margin-block: 0; }
+  .line1 { font-size: clamp(1.5rem, 6.8vw, 2rem); }
+  .mono-letter { animation-duration: 1s; }
+  .intro .blob { animation: none; opacity: .48; filter: blur(12px); }
+  .intro .dot { animation: none; opacity: var(--o, .6); transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro *, .intro *::before, .intro *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}

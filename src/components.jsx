@@ -36,9 +36,18 @@ const dots = (() => {
 })();
 
 export function Intro() {
+  const [fontReady, setFontReady] = useState(false);
+  useEffect(() => {
+    let active = true;
+    document.fonts.load('32px "EyesomeScript"').then(
+      () => { if (active) setFontReady(true); },
+      () => { if (active) setFontReady(true); },
+    );
+    return () => { active = false; };
+  }, []);
   return (
     <>
-      <section className="intro" id="intro" aria-label="Loredana & Valentin">
+      <section className={`intro${fontReady ? " font-ready" : ""}`} id="intro" aria-label="Loredana & Valentin">
         {"\n  "}
         <div className="blobs" aria-hidden="true">
           {"\n      "}
