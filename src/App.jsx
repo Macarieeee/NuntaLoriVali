@@ -315,22 +315,11 @@ export default function App() {
               {"Google Calendar"}
             </a>
             {"\n      "}
-            <a
-              className="btn"
-              href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Nunta%20Loredana%20%26%20Valentin&startdt=2027-06-20T14%3A00%3A00Z&enddt=2027-06-21T03%3A00%3A00Z&location=Domeniile%20S%C4%83ftica%2C%20Calea%20Bucure%C8%99ti%2051%2C%20S%C4%83ftica&body=Ceremonia%20religioas%C4%83%20la%2017%3A00%2C%20petrecerea%20la%2019%3A00."
-              target="_blank"
-              rel="noopener"
-            >
-              {"Outlook"}
-            </a>
+
             {"\n    "}
           </div>
           {"\n    "}
-          <p className="hint" style={{ marginTop: "12px" }}>
-            {
-              "Pe Android, Google Calendar apare și în calendarul Samsung. Fișierul iPhone / Apple include mementouri cu 7 zile și 3 ore înainte."
-            }
-          </p>
+
           {"\n  "}
         </section>
         {"\n\n  "}
