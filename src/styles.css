@@ -80,8 +80,9 @@ body { color: var(--ink); font-family: var(--font-body); font-size: 16px; line-h
 .mono { white-space: nowrap; }
 .mono-letter {
   display: inline-block; transform-origin: 50% 80%;
-  animation: inkReveal 2.2s cubic-bezier(.16,1,.3,1) both;
+  animation: none; opacity: 1; transform: none;
 }
+.intro:not(.font-ready) .mono { visibility: hidden; }
 .mono-l, .mono-v { padding: .6em .4em; margin: -.6em -.4em; overflow: visible; }
 .mono-l { animation-delay: .35s; }
 .mono .amp { font-size: .55em; margin: 0 .1em; vertical-align: .12em; animation-delay: .75s; }
@@ -289,7 +290,7 @@ footer { font-size: 2.6rem; }
 @media (max-width: 767px) {
   .couple-section { min-height: 0; padding-block: 36px; margin-block: 0; }
   .line1 { font-size: clamp(1.5rem, 6.8vw, 2rem); }
-  .mono-letter { animation-name: mobileInkReveal; animation-duration: 1s; }
+  .mono-letter { animation: none; }
   .intro .blob { animation: none; opacity: .48; filter: blur(12px); }
   .intro .dot { animation: none; opacity: var(--o, .6); transform: none; }
 }
