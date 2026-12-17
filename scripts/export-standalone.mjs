@@ -19,9 +19,9 @@ for (const match of [...fontStyles.matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g)]) {
   fontStyles = fontStyles.replaceAll(match[0], `url(data:font/${type};base64,${bytes.toString("base64")})`);
 }
 styles += "\n" + fontStyles;
-for (const name of ["tl.webp", "tr.webp", "bl.webp", "br.webp", "loredana-portrait.png", "valentin-portrait.png"]) {
+for (const name of ["tl.webp", "tr.webp", "bl.webp", "br.webp", "couple-triptych.jpg"]) {
   const image = await readFile(resolve(root, "public/img", name));
-  const mime = name.endsWith(".png") ? "image/png" : "image/webp";
+  const mime = name.endsWith(".jpg") ? "image/jpeg" : name.endsWith(".png") ? "image/png" : "image/webp";
   script = script.replaceAll(
     (process.env.VITE_BASE_PATH || "/") + "img/" + name,
     "data:" + mime + ";base64," + image.toString("base64"),

@@ -206,7 +206,7 @@ export function Intro() {
 }
 
 export function Countdown() {
-  const target = new Date("2027-06-20T17:00:00+03:00").getTime();
+  const target = new Date("2027-06-20T16:00:00+03:00").getTime();
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     if (Date.now() >= target) return;

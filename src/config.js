@@ -7,6 +7,7 @@ export const CONTACTS = [
 ];
 export const MAX_KIDS = 6;
 export const PHOTOS = {
+  couple: `${import.meta.env.BASE_URL}img/couple-triptych.jpg`,
   mireasa: `${import.meta.env.BASE_URL}img/loredana-portrait.png`,
   mirele: `${import.meta.env.BASE_URL}img/valentin-portrait.png`,
 };

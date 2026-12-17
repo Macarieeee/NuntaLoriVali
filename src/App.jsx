@@ -54,7 +54,7 @@ export default function App() {
           <p className="bold caps">{"Mădălina & Ervin Cîmpeanu"}</p>
           {"\n    "}
           <p className="light caps">
-            {"Vă invităm să ne fiți alături duminică."}
+            {"Vă invităm să ne fiți alături duminică,"}
           </p>
           {"\n    "}
           <p className="date caps">{"20 iunie 2027"}</p>
@@ -70,7 +70,7 @@ export default function App() {
           </p>
           {"\n    "}
           <p className="bold caps">
-            {"Ceremonia religioasă: ora 17:00"}
+            {"Ceremonia religioasă: ora 16:00"}
             <br />
             {"Petrecerea: ora 19:00"}
           </p>
@@ -85,50 +85,22 @@ export default function App() {
             {"Mirii"}
           </h2>
           {"\n    "}
-          <div className="couple">
-            {"\n      "}
-            <figure className="person person-bride">
-              {"\n        "}
-              <div className="photo">
-                <div className="in" id="photo-mireasa">
-                  {PHOTOS.mireasa ? (
-                    <img src={PHOTOS.mireasa} alt="Loredana" loading="lazy" />
-                  ) : (
-                    <span className="ph" aria-hidden="true">
-                      L
-                    </span>
-                  )}
-                </div>
+          <figure className="couple-gallery">
+            <div className="couple-photos">
+              <div className="couple-frame couple-frame-left">
+                <img src={PHOTOS.couple} alt="Loredana și Valentin, împreună la înălțime" loading="lazy" />
               </div>
-              {"\n        "}
-              <figcaption>
-                <p className="pname script">{"Loredana"}</p>
-              </figcaption>
-              {"\n      "}
-            </figure>
-            {"\n      "}
-            <figure className="person person-groom">
-              {"\n        "}
-              <div className="photo">
-                <div className="in" id="photo-mirele">
-                  {PHOTOS.mirele ? (
-                    <img src={PHOTOS.mirele} alt="Valentin" loading="lazy" />
-                  ) : (
-                    <span className="ph" aria-hidden="true">
-                      V
-                    </span>
-                  )}
-                </div>
+              <div className="couple-frame couple-frame-center">
+                <img src={PHOTOS.couple} alt="Loredana și Valentin, zâmbind împreună" loading="lazy" />
               </div>
-              {"\n        "}
-              <figcaption>
-                <p className="pname script">{"Valentin"}</p>
-              </figcaption>
-              {"\n      "}
-            </figure>
-            {"\n    "}
-          </div>
-          {"\n  "}
+              <div className="couple-frame couple-frame-right">
+                <img src={PHOTOS.couple} alt="Loredana și Valentin, cu marea în fundal" loading="lazy" />
+              </div>
+            </div>
+            <figcaption className="couple-caption script">
+              <span>Loredana</span><svg className="couple-heart" viewBox="0 0 32 32" role="img" aria-label="și"><path d="M16 27C12.8 23.8 3.5 17.5 3.5 10.7C3.5 3.8 12.2 2.4 16 8.5C19.8 2.4 28.5 3.8 28.5 10.7C28.5 17.5 19.2 23.8 16 27Z" /></svg><span>Valentin</span>
+            </figcaption>
+          </figure>
         </section>
         {"\n\n  "}
         <Countdown />
@@ -143,7 +115,7 @@ export default function App() {
             {"\n      "}
             <article className="moment veil">
               {"\n        "}
-              <span className="hour">{"17:00"}</span>
+              <span className="hour">{"16:00"}</span>
               {"\n        "}
               <h3 className="caps">{"Ceremonia religioasă"}</h3>
               {"\n        "}
@@ -304,7 +276,7 @@ export default function App() {
             {"\n      "}
             <a
               className="btn"
-              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nunta%20Loredana%20%26%20Valentin&dates=20270620T140000Z/20270621T030000Z&location=Domeniile%20S%C4%83ftica%2C%20Calea%20Bucure%C8%99ti%2051%2C%20S%C4%83ftica&details=Ceremonia%20religioas%C4%83%20la%2017%3A00%2C%20petrecerea%20la%2019%3A00."
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nunta%20Loredana%20%26%20Valentin&dates=20270620T130000Z/20270621T030000Z&location=Domeniile%20S%C4%83ftica%2C%20Calea%20Bucure%C8%99ti%2051%2C%20S%C4%83ftica&details=Ceremonia%20religioas%C4%83%20la%2016%3A00%2C%20petrecerea%20la%2019%3A00."
               target="_blank"
               rel="noopener"
             >
