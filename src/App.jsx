@@ -88,13 +88,13 @@ export default function App() {
           <figure className="couple-gallery">
             <div className="couple-photos">
               <div className="couple-frame couple-frame-left">
-                <img src={PHOTOS.couple} alt="Loredana și Valentin, împreună la înălțime" loading="lazy" />
+                <img src={PHOTOS.coupleLeft} alt="Loredana și Valentin, împreună la înălțime" loading="lazy" />
               </div>
               <div className="couple-frame couple-frame-center">
-                <img src={PHOTOS.couple} alt="Loredana și Valentin, zâmbind împreună" loading="lazy" />
+                <img src={PHOTOS.coupleCenter} alt="Loredana și Valentin, zâmbind împreună" loading="lazy" />
               </div>
               <div className="couple-frame couple-frame-right">
-                <img src={PHOTOS.couple} alt="Loredana și Valentin, cu marea în fundal" loading="lazy" />
+                <img src={PHOTOS.coupleRight} alt="Loredana și Valentin, cu marea în fundal" loading="lazy" />
               </div>
             </div>
             <figcaption className="couple-caption script">
