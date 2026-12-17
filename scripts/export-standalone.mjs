@@ -37,7 +37,7 @@ await mkdir(resolve(root, "release"), { recursive: true });
 await writeFile(
   resolve(root, "release/invitatie.html"),
   `<!doctype html>
-<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Loredana &amp; Valentin</title><link rel="icon" href="data:,"><style>${styles}</style></head><body><div id="root"></div><script type="module">${script}</script></body></html>`,
+<html lang="ro"><head><meta charset="UTF-8"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Loredana &amp; Valentin</title><link rel="icon" href="data:,"><style>${styles}</style></head><body><div id="root"></div><script type="module">${script}</script></body></html>`,
   "utf8",
 );
 await writeFile(
