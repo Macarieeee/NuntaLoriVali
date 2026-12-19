@@ -87,17 +87,14 @@ export default function App() {
           {"\n    "}
           <figure className="couple-gallery">
             <div className="couple-photos">
-              <div className="couple-frame couple-frame-left">
-                <img src={PHOTOS.coupleLeft} alt="Loredana și Valentin, împreună la înălțime" loading="lazy" />
+              <div className="couple-frame bride">
+                <img src={PHOTOS.mireasa} alt="Loredana în copilărie" loading="lazy" />
               </div>
-              <div className="couple-frame couple-frame-center">
-                <img src={PHOTOS.coupleCenter} alt="Loredana și Valentin, zâmbind împreună" loading="lazy" />
-              </div>
-              <div className="couple-frame couple-frame-right">
-                <img src={PHOTOS.coupleRight} alt="Loredana și Valentin, cu marea în fundal" loading="lazy" />
+              <div className="couple-frame groom">
+                <img src={PHOTOS.mirele} alt="Valentin în copilărie" loading="lazy" />
               </div>
             </div>
-            <figcaption className="couple-caption script">
+          <figcaption className="couple-caption script">
               <span>Loredana</span><svg className="couple-heart" viewBox="0 0 32 32" role="img" aria-label="și"><path d="M16 27C12.8 23.8 3.5 17.5 3.5 10.7C3.5 3.8 12.2 2.4 16 8.5C19.8 2.4 28.5 3.8 28.5 10.7C28.5 17.5 19.2 23.8 16 27Z" /></svg><span>Valentin</span>
             </figcaption>
           </figure>
