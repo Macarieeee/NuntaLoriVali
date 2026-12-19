@@ -1,7 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import { MAX_KIDS } from "./config";
+import { CONTACTS, MAX_KIDS } from "./config";
 import { callRsvp, isConfigured } from "./lib/supabase";
 import { submissionRequest } from "./lib/submission";
+
+function SaveError() {
+  return (
+    <>
+      Eroare. Nu am putut confirma salvarea răspunsului. Vă rugăm să ne contactați telefonic.
+      {CONTACTS.map(({ name, phone }) => (
+        <span key={phone}>
+          <br />
+          <a href={"tel:+" + phone.replace(/\D/g, "").replace(/^0/, "40")}>
+            {name} – {phone}
+          </a>
+        </span>
+      ))}
+    </>
+  );
+}
 
 export default function Rsvp() {
   const [values, setValues] = useState({
@@ -180,11 +196,11 @@ export default function Rsvp() {
         ...submissionRequest(payload),
         website: e.currentTarget.elements.website.value,
       });
-      if (!result.saved)
+      if (result?.saved !== true)
         throw new Error("Răspunsul nu a putut fi confirmat. Încearcă din nou.");
       setView("thanks");
-    } catch (error) {
-      setError(error.message);
+    } catch {
+      setError(<SaveError />);
     } finally {
       busy.current = false;
       setSending(false);
@@ -686,11 +702,7 @@ export default function Rsvp() {
           hidden={view !== "fallback"}
         >
           {"\n      "}
-          <h3 className="section-title script" style={{ margin: "0" }}>
-            {"Multumim!"}
-          </h3>
-          {"\n      "}
-          <p>{"Mai e un pas: trimite-ne mesajul de mai jos."}</p>
+          <p className="error" role="alert"><SaveError /></p>
           {"\n      "}
           <pre id="fb-text">{message}</pre>
           {"\n      "}

@@ -178,10 +178,10 @@ try {
   await page.locator("#f-name").fill("Test Invitat");
   await page.locator("#vine-nu").check({ force: true });
   await page.locator("#send").click();
-  await page
-    .locator("#f-error")
-    .getByText("Răspunsul nu a putut fi salvat.", { exact: false })
-    .waitFor();
+  const alert = page.locator("#f-error");
+  await alert.getByText("Nu am putut confirma salvarea", { exact: false }).waitFor();
+  assert.equal(await alert.locator('a[href^="tel:"]').count(), 5);
+  assert.equal(await alert.getByText("Valentin – 0733 314 306").getAttribute("href"), "tel:+40733314306");
   assert.equal(await page.locator("#thanks").isVisible(), false);
   failSave = false;
   await page.locator("#send").click();
